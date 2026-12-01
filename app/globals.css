@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --obsidian: #111317;
+  --vermilion: #d94e34;
+  --electric: #f2a93b;
+  --ivory: #f4eee5;
+  --mute: #a1a1aa;
+  --charcoal: #191c22;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--obsidian);
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-obsidian font-sans text-ivory antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--vermilion);
+  color: var(--ivory);
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--electric);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Film grain overlay */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Vermilion underline sweep */
+.sweep {
+  background-image: linear-gradient(var(--vermilion), var(--vermilion));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 0% 0.09em;
+  transition: background-size 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.sweep[data-in="true"] {
+  background-size: 100% 0.09em;
+}
+
+/* Mono label utility */
+.label {
+  @apply font-mono text-[0.7rem] uppercase tracking-[0.18em] text-mute;
+}
+
+/* Placeholder text */
+.placeholder-text {
+  color: var(--electric);
+  font-style: italic;
+  border-bottom: 1px dashed rgba(242, 169, 59, 0.55);
+}
+
+/* Mascot blink */
+@keyframes blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+.mascot-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.5s infinite;
+}
+@keyframes lantern {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+.mascot-glow {
+  animation: lantern 2.6s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--obsidian); }
+::-webkit-scrollbar-thumb { background: #2a2e36; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3f49; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .sweep { background-size: 100% 0.09em; }
+}
