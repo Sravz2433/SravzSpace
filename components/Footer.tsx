@@ -11,12 +11,15 @@ export function Footer() {
         <div className="flex items-center gap-5">
           <Mascot size={64} mood="sleepy" float={false} lantern={false} />
           <div>
-            <p className="font-serif text-2xl tracking-wide">{site.nameUpper}</p>
-            <p className="label mt-1">{site.tagline}</p>
+            <p className="font-serif text-3xl">
+              Sravz<span className="italic text-vermilion">Space</span>
+            </p>
+            <p className="label mt-1">{site.nameUpper}</p>
+            <p className="label mt-1 normal-case tracking-wider">{site.tagline}</p>
           </div>
         </div>
         <div className="flex items-center gap-6">
-          <p className="font-mono text-[0.7rem] text-mute">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p className="font-mono text-[0.7rem] text-mute">© {new Date().getFullYear()} {site.brand} · {site.name}. All rights reserved.</p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
             aria-label="Back to top"

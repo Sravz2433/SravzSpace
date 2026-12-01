@@ -47,9 +47,11 @@ export function Navigation() {
     <header className="fixed inset-x-0 top-0 z-50">
       <motion.div className="absolute inset-x-0 top-0 h-[2px] origin-left bg-electric" style={{ scaleX: progress }} aria-hidden="true" />
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[1400px] items-center justify-between border-b border-white/5 bg-obsidian/70 px-5 backdrop-blur-md sm:px-8 lg:px-14">
-        <Link href="/" className="group flex items-center gap-2 font-mono text-sm tracking-widest text-ivory" aria-label="Sravya Sri Mallampalli — home">
+        <Link href="/" className="group flex items-center gap-2 font-mono text-sm tracking-widest text-ivory" aria-label="SravzSpace — home">
           <span className="grid h-8 w-8 place-items-center rounded-full border border-vermilion font-serif text-base italic text-vermilion transition group-hover:bg-vermilion group-hover:text-ivory">S</span>
-          <span className="hidden sm:inline">SSM</span>
+          <span className="font-serif text-xl tracking-normal">
+            Sravz<span className="italic text-vermilion">Space</span>
+          </span>
         </Link>
 
         <ul className="hidden items-center gap-7 xl:flex">

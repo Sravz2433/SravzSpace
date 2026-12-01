@@ -1,4 +1,6 @@
-# Sravya Sri Mallampalli — Research Portfolio
+# SravzSpace — Research Portfolio of Sravya Sri Mallampalli
+
+The site brand is set in `data/site.ts` (`brand`).
 
 Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS · Framer Motion · Lucide.
 

@@ -81,8 +81,8 @@ function PublicationCard({ pub, index }: { pub: Publication; index: number }) {
           </dl>
 
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="Research domains">
-            {pub.domains.map((d) => (
-              <li key={d} className="rounded-full border border-white/12 px-3 py-1 font-mono text-[0.68rem] uppercase tracking-wider text-mute">
+            {pub.domains.map((d, i) => (
+              <li key={`${d}-${i}`}className="rounded-full border border-white/12 px-3 py-1 font-mono text-[0.68rem] uppercase tracking-wider text-mute">
                 <Editable text={d} />
               </li>
             ))}
@@ -148,8 +148,8 @@ function PublicationCard({ pub, index }: { pub: Publication; index: number }) {
             <div>
               <p className="label">Methodologies</p>
               <ul className="mt-3 flex flex-wrap gap-2">
-                {pub.methods.map((m) => (
-                  <li key={m} className="rounded-sm bg-obsidian px-2.5 py-1 font-mono text-[0.68rem] text-electric">
+                {pub.methods.map((m, i) => (
+                  <li key={`${m}-${i}`}className="rounded-sm bg-obsidian px-2.5 py-1 font-mono text-[0.68rem] text-electric">
                     <Editable text={m} />
                   </li>
                 ))}

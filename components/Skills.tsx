@@ -11,12 +11,14 @@ function Constellation({ activeId }: { activeId: string }) {
     const n = skillGroups.length;
     return skillGroups.map((g, gi) => {
       const ang = (gi / n) * Math.PI * 2 - Math.PI / 2;
-      const cx = 150 + Math.cos(ang) * 88;
-      const cy = 150 + Math.sin(ang) * 88;
+      // Round so server and client render identical attribute strings (avoids hydration mismatch).
+      const round = (n: number) => Math.round(n * 100) / 100;
+      const cx = round(150 + Math.cos(ang) * 88);
+      const cy = round(150 + Math.sin(ang) * 88);
       const nodes = g.items.map((it, i) => {
         const a = (i / g.items.length) * Math.PI * 2 + gi;
         const r = 16 + (i % 3) * 7;
-        return { it, x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+        return { it, x: round(cx + Math.cos(a) * r), y: round(cy + Math.sin(a) * r) };
       });
       return { id: g.id, cx, cy, nodes };
     });

@@ -6,6 +6,7 @@
  * false once everything is verified to hide the "verify" notices.
  */
 export const site = {
+  brand: "SravzSpace",
   name: "Sravya Sri Mallampalli",
   nameUpper: "SRAVYA SRI MALLAMPALLI",
   descriptor: ["Computational Biology", "Machine Learning", "Bioinformatics", "Network Science"],

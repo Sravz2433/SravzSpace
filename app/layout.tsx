@@ -15,13 +15,14 @@ import { Loader } from "@/components/Loader";
 import { Navigation } from "@/components/Navigation";
 import { site } from "@/data/site";
 
-const title = `${site.name} — Computational Biology & Machine Learning Researcher`;
+const title = `${site.brand} — ${site.name} | Computational Biology & Machine Learning`;
 const description =
-  "Research portfolio of Sravya Sri Mallampalli: computational biology, machine learning, bioinformatics and network science — publications, projects and collaborations.";
+  "SravzSpace — the research portfolio of Sravya Sri Mallampalli: computational biology, machine learning, bioinformatics and network science — publications, projects and collaborations.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: `%s · ${site.name}` },
+  title: { default: title, template: `%s · ${site.brand}` },
+  applicationName: site.brand,
   description,
   keywords: [
     "computational biology",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     type: "website",
     title,
     description,
-    siteName: site.name,
+    siteName: site.brand,
     url: site.url,
   },
   twitter: { card: "summary_large_image", title, description },
@@ -56,6 +57,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
+  alternateName: site.brand,
   jobTitle: "Computational Biology and Machine Learning Researcher",
   url: site.url,
   sameAs: [site.github],

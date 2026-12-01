@@ -42,6 +42,9 @@ export function Loader() {
             <motion.div className="absolute inset-x-0 bottom-0 h-1/2 bg-obsidian" exit={{ y: "100%" }} transition={{ duration: 0.9, ease: [0.7, 0, 0.2, 1] }} />
             <motion.div className="relative z-10 flex flex-col items-center gap-6" exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.4 }}>
               <Mascot size={130} mood="wave" />
+              <p className="font-serif text-4xl text-ivory">
+                Sravz<span className="italic text-vermilion">Space</span>
+              </p>
               <p className="label text-electric">Preparing the expedition</p>
               <div className="h-px w-44 overflow-hidden bg-white/10">
                 <motion.div className="h-full bg-vermilion" initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 1.6, ease: "easeInOut" }} />

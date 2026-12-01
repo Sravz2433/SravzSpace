@@ -10,7 +10,8 @@ export function ArticleCover({ seed, className = "" }: { seed: number; className
   const pts = Array.from({ length: 14 }, (_, i) => {
     const a = ((i * 137.5 + seed * 47) % 360) * (Math.PI / 180);
     const r = 20 + ((i * 53 + seed * 31) % 70);
-    return [150 + Math.cos(a) * r * 1.5, 80 + Math.sin(a) * r * 0.8] as const;
+    const round = (n: number) => Math.round(n * 100) / 100; // stable SSR/client output
+    return [round(150 + Math.cos(a) * r * 1.5), round(80 + Math.sin(a) * r * 0.8)] as const;
   });
   return (
     <svg viewBox="0 0 300 160" className={`h-full w-full ${className}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
